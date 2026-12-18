@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>야채팀장 시험판</title>
+<meta name="claude:search" content="채소 10가지를 오늘 사도 되는지, 어떤 것을 골라야 하는지, 어떻게 보관하는지 알려주는 휴대폰용 장보기 앱 시험판. 채소를 누르면 좋은 것과 피할 것을 그림으로 비교하고, 살 것을 메모에 담아 체크한다. 초록 간판과 큰 글씨, 채소 그림. 장보기 도우미, 제철 채소 안내 앱.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10190f);--ink:light-dark(#17210f,#f1f5e6);--sub:light-dark(#4d5a43,#b9c5aa);--line:light-dark(#d9e0cd,#34422d);--sign:light-dark(#1d6b34,#174f28);--leaf:light-dark(#e6f3cf,#22351c);--corn:light-dark(#ffe680,#51430d);--stone:light-dark(#ecebe6,#2a2d27);--red:light-dark(#c92f16,#ff8c74);--go:light-dark(#176030,#a5e08d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px}
+:focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
+.in{max-width:1000px;margin:auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<section id="home">
+<style>
+.hero{background:var(--sign);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:end;gap:8px;padding-top:22px}
+.hero h1{font-size:clamp(34px,7.5vw,60px);margin:6px 0 10px}
+.hero p{padding-bottom:24px;font-size:18px}.hero .nm{font-weight:700;padding:0;color:#ffe680}
+.hero .pic{display:flex;align-items:end;margin-bottom:-14px}.hero .pic svg{width:58%;margin-right:-8%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:24px 14px}
+.chips button{background:none;box-shadow:inset 0 0 0 2px var(--line);border-radius:99px;padding:0 18px;font-weight:700}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:12px}
+.grid button{padding:12px 12px 14px;border-radius:18px;text-align:left;display:flex;flex-direction:column}
+.grid svg{width:74%;margin:0 auto 6px}.grid b{font:400 26px/1.2 "Black Han Sans","Noto Sans KR",sans-serif}
+.grid span{font-weight:700;font-size:16px}
+.go{background:var(--leaf)}.few{background:var(--corn)}.ask{background:var(--stone)}
+.src{color:var(--sub);font-size:15px;padding-block:18px 28px}.src a{color:inherit}
+</style>
+<div class="hero"><div class="in"><div><p class="nm">야채팀장</p><h1 id="ht">오늘은 배추랑 무가 좋아요</h1><p id="hp">물량이 많아 값이 안정적이에요.</p></div><div class="pic" id="heropic"></div></div></div>
+<div class="in"><div class="chips" id="chips"></div><div class="grid" id="grid"></div>
+<p class="src" id="src">시험판이에요. 시금치·상추·오이·애호박 값은 2026년 12월 14일 aT 자료(<a href="https://biz.sbs.co.kr/amp/article/20000352802">12월 15일 SBS Biz 보도</a>)이고, 자동으로 바뀌지 않아요. 마트마다 값이 달라요.</p></div>
+</section>
+
+<section id="veg" hidden>
+<style>
+.top{padding-block:10px 26px}.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:4px 16px;align-items:center}
+.back{grid-column:1/-1;background:none;font-weight:700;text-align:left;padding:0;justify-self:start}
+.top h1{font-size:clamp(44px,10vw,72px)}.top .v{font-size:22px;font-weight:700;margin:4px 0 6px}
+.top svg{width:100%;max-width:230px;justify-self:center}
+.bars{display:grid;gap:8px;margin-top:24px}.bars div{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:8px}
+.bars i{display:block;font-style:normal;background:var(--stone);padding:7px 10px;border-radius:6px;font-weight:700;white-space:nowrap}.bars .n{background:var(--red);color:var(--bg)}
+#veg h2{font-size:30px;margin:34px 0 14px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vs>div{border-radius:18px;padding:14px}.vs svg{width:min(70%,150px);margin:auto}
+.vs h3{font-size:24px;margin:8px 0}.vs ul{margin:0;padding-left:1.1em}.vs li{margin-bottom:6px}
+.good{background:var(--leaf)}.bad{background:var(--stone)}.good h3{color:var(--go)}.bad h3{color:var(--red)}
+.keep{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}.keep li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.keep b{color:var(--go)}
+.warn{margin-top:14px;font-weight:700;color:var(--red)}
+.say{margin-top:30px;background:var(--sign);color:#fff;border-radius:18px;padding:18px 20px}.say b{color:#ffe680}.say small{display:block;font-size:15px;margin-top:6px}
+.add{width:100%;min-height:60px;margin:22px 0 30px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:20px}
+</style>
+<div id="vegbody"></div>
+</section>
+
+<section id="memo" hidden>
+<style>
+#memo h1{font-size:44px;padding:28px 0 6px}
+.list{list-style:none;margin:18px 0;padding:0;border-top:2px solid var(--ink)}.list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.list label{flex:1;display:flex;align-items:center;gap:14px;min-height:72px;font-size:22px;font-weight:700;cursor:pointer}.list input{width:28px;height:28px;accent-color:#1d6b34;flex:none}
+.list svg{width:52px}.list input:checked~span{text-decoration:line-through;color:var(--sub)}
+.list button{background:none;color:var(--sub);padding:0 10px}.empty{padding:30px 0;color:var(--sub)}
+.todo{background:var(--sign);color:#fff;border-radius:14px;padding:0 24px;min-height:56px;font-weight:700}
+</style>
+<div class="in"><h1>살 것 메모</h1><p>장바구니에 담았으면 눌러서 지우세요.</p><div id="listbox"></div></div>
+</section>
+</main>
+<nav>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;max-width:300px;min-height:64px;background:none;font-weight:700;color:var(--sub)}nav [aria-current=page]{color:var(--go);box-shadow:inset 0 4px var(--go)}
+</style>
+<button id="nhome">오늘의 채소</button><button id="nmemo">살 것 메모</button>
+</nav>
+<script>
+{
+const S=(x)=>`<svg viewBox="0 0 120 120" aria-hidden="true">${x}</svg>`;
+const E=(x,y,a,b,f,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" transform="rotate(${r} ${x} ${y})"/>`;
+const P=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const L=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const spot=(...a)=>a.map(([x,y,r])=>E(x,y,r,r*.8,'#6b4a24')).join('');
+const D={
+cabbage:b=>S(P('M60 8C28 8 16 40 22 74c4 24 20 38 38 38s34-14 38-38C104 40 92 8 60 8',b?'#b9a94a':'#4f9a3a')+P('M60 18C38 18 30 44 34 74c3 22 14 36 26 36s23-14 26-36C90 44 82 18 60 18',b?'#d6c977':'#a9d463')+P('M60 30c-13 0-18 20-16 44 2 22 9 35 16 35s14-13 16-35c2-24-3-44-16-44',b?'#e6dda6':'#f3f0a8')+P('M52 112c-3-24-2-44 8-58 10 14 11 34 8 58z','#fffdf0')+L('M36 52c4 10 6 24 8 40M84 52c-4 10-6 24-8 40',b?'#b5a552':'#7fb94a')+(b?spot([34,42,5],[82,62,6],[70,28,4]):'')),
+radish:b=>S(L('M60 34C52 22 42 14 32 10M60 34c0-12 0-20 2-28M60 34c6-12 16-20 28-22',b?'#b8a747':'#3f8f35',8)+P('M60 30c-22 0-30 14-28 34 2 22 16 44 28 50 12-6 26-28 28-50 2-20-6-34-28-34','#fbfaf2')+P('M60 30c-22 0-30 14-28 30 18 8 38 8 56 0 2-16-6-30-28-30',b?'#d9d8a8':'#9ccb5c')+P('M88 64c-2 22-16 44-28 50 4-16 14-30 16-52z','#e3e1d2')+(b?L('M54 60l6 14-5 12 6 14','#7a5a30',4)+spot([44,74,4]):L('M44 78h8M66 92h7','#d4d1bd',2))),
+spinach:b=>{const c=b?'#b5a83c':'#2f7d32',d=b?'#948524':'#1f5f26';return S(L('M60 100C50 80 36 60 28 44M60 100C60 76 60 50 60 30M60 100c10-20 24-40 32-56',b?'#c9c479':'#79b552',6)+E(27,38,16,24,c,-28)+E(93,38,16,24,d,28)+E(60,28,19,26,c)+L('M60 10v40M20 24l14 30M100 24L86 54',b?'#d8ce7a':'#7dbb58',2.5)+P('M52 98h16l-4 14h-8z',b?'#8f6a4a':'#d7577a')+(b?spot([54,24,5],[92,44,5]):''))},
+lettuce:b=>S(P('M60 110C34 104 12 84 14 56c-4-12 8-16 12-22 4-12 14-10 20-18 8-8 20-8 28 0 6 8 16 6 20 18 4 6 16 10 12 22 2 28-20 48-46 54',b?'#8d6a4a':'#8e2f4a')+P('M60 110c-20-8-36-26-34-50 10-20 22-30 34-32 12 2 24 12 34 32 2 24-14 42-34 50',b?'#b6a45a':'#86bf4b')+L('M60 110V40M60 84L38 62M60 84l22-22M60 64L46 48M60 64l14-16','#eef3c9',4)+(b?spot([40,40,6],[84,54,5]):'')),
+cucumber:b=>S(P(b?'M14 92C10 78 26 72 40 66 62 56 70 30 92 18c14-6 22 8 12 20C92 54 84 84 56 96c-18 8-38 10-42-4':'M12 88c-4-12 8-20 22-28C56 48 74 32 92 18c12-8 24 4 14 18C92 58 70 74 48 90c-14 10-32 12-36-2',b?'#b9ad3d':'#2f8a3c')+L(b?'M28 84C54 76 70 50 94 28':'M24 84C50 68 74 50 98 26',b?'#d8cf78':'#7cc05c',5)+[[40,66],[58,56],[76,42],[56,74],[72,62]].map(([x,y])=>E(x,y,2.4,2.4,b?'#857a20':'#c8e8a0')).join('')+(b?'':P('M98 12l12-4 2 12-8 6z','#f2c230'))),
+zucchini:b=>S(P('M16 96C6 84 14 70 30 60 52 46 66 34 80 24c14-8 30 6 22 22C92 64 76 78 54 92c-14 10-30 14-38 4',b?'#a7b061':'#8cc63f')+L('M26 86C52 72 76 54 94 34',b?'#c9cf93':'#c9ea84',7)+P('M86 24l14-16 10 8-10 18z',b?'#7d6a3a':'#3f7d2c')+(b?spot([46,66,6],[66,66,5]):'')),
+onion:b=>S(P('M60 14c2 14 8 20 22 28 18 10 26 22 24 38-2 20-22 30-46 30S16 100 14 80c-2-16 6-28 24-38 14-8 20-14 22-28',b?'#a8703a':'#e0963a')+P('M60 24c-4 18-26 28-26 56 0 16 10 28 26 30 16-2 26-14 26-30 0-28-22-38-26-56',b?'#bd8850':'#f0b45c')+L('M60 30v78M46 52c-6 18-4 38 4 54M74 52c6 18 4 38-4 54',b?'#8b5a2b':'#c97b24',2.5)+L('M50 110l-4 6M60 110v8M70 110l4 6','#b59a6a')+(b?L('M60 26C56 16 50 10 46 4M60 26c2-10 6-16 12-20','#58a03c',6)+spot([40,84,6]):'')),
+leek:b=>S([0,1,2].map(i=>{const x=36+i*20;return P(`M${x} 58h12l4 52h-18z`,'#fbfbef')+P(`M${x+9} 58h3l4 52h-6z`,'#dfe3c4')+L(`M${x+6} 60C${x+6} 40 ${x-4+i*5} 24 ${x-10+i*12} 8`,b?'#b9ad4a':'#2f8a3c',10)+L(`M${x+6} 110l-4 6M${x+6} 110l4 6`,'#b59a6a',2)}).join('')+P('M30 76h60v9H30z','#d8402a')+(b?spot([32,30,5],[70,28,5]):'')),
+carrot:b=>S(L('M74 40c0-14 4-22 10-32M78 44c8-12 18-18 30-18M76 42c4-12 14-20 24-26',b?'#a59a3c':'#3f8f35',6)+P('M62 34c18-8 34 8 24 26C74 82 44 100 12 110 22 78 40 46 62 34',b?'#c9803f':'#f27b21')+L('M50 54l10 8M36 74l9 7M66 62l8 6','#b9530c')+(b?L('M60 46L44 72l4 8-14 18','#6b4a24',4):L('M60 42C44 54 34 72 26 92','#ffb06b',5))),
+potato:b=>S(P('M22 44C34 20 70 14 92 32c20 18 18 50-2 64-22 16-56 14-70-6-12-16-6-32 2-46',b?'#a6a35c':'#d9b06a')+P('M96 36c16 18 12 48-6 60-22 16-56 14-70-6 34 12 78-2 76-54',b?'#7f8a3e':'#bd9048')+[[44,46],[72,40],[60,70],[86,66],[36,76]].map(([x,y])=>L(`M${x-4} ${y}q4 4 8 0`,'#7d5a28')).join('')+(b?L('M72 38c2-10 8-12 6-22M44 44c-4-8-10-8-10-18','#cfe08a',7):''))
+};
+const go='사도 좋아요',few='조금만 사세요',ask='값 보고 사세요';
+const V=[
+{id:'cabbage',n:'배추',s:'go',w:'물량이 많아 값이 안정적이에요. 겨울이라 단맛도 올라요.',g:['겉잎이 선명한 초록색','흰 줄기에 윤기가 남','자른 속이 노란빛'],b:['잎이 누렇게 변함','잎에 반점이 많음'],k:[['통째로','종이에 싸서 서늘한 곳에 밑동을 아래로 세우기. 2주 정도'],['남은 것','키친타월과 랩으로 감싸 냉장. 5일 정도'],['오래','데쳐서 물기를 짜고 냉동']],t:'들어봐서 묵직한 걸 고르세요. 크기보다 무게예요.'},
+{id:'radish',n:'무',s:'go',w:'물량이 많아 값이 안정적이에요. 겨울 무는 달아요.',g:['단단하고 묵직함','겉이 매끈함','윗부분이 초록색'],b:['갈라지거나 검은 점','가볍고 눌러보면 무름'],k:[['무청','먼저 잘라내기. 두면 무의 물기를 빼앗아요'],['통째로','신문지에 싸서 냉장고 채소칸'],['남은 것','자른 면에 랩을 붙여 냉장하고 먼저 먹기']],t:'초록 부분은 생채로, 흰 부분은 국으로 쓰면 좋아요.'},
+{id:'spinach',n:'시금치',s:'few',pr:'100g 1,183원',up:54,w:'잦은 비로 값이 올랐어요. 먹을 만큼만 사세요.',g:['잎이 두껍고 진한 초록','뿌리 쪽이 붉은빛','줄기가 짧고 탱탱함'],b:['잎이 누렇거나 축 처짐','잎끝이 물러서 젖어 있음'],k:[['바로','씻지 말고 키친타월로 감싸 봉지에 담기'],['냉장','뿌리를 아래로 세워 채소칸. 며칠 안에 먹기'],['오래','살짝 데쳐 물기를 짜고 한 번 먹을 만큼 냉동']],t:'나물이 필요하면 오늘은 무나물로 바꿔도 좋아요.'},
+{id:'lettuce',n:'상추',s:'few',pr:'적상추 100g 1,173원',up:22,w:'평소보다 비싸요. 금방 무르니 조금만 사세요.',g:['잎에 윤기와 탄력이 있음','자른 줄기 끝이 깨끗함'],b:['잎끝이 검게 무름','봉지 안에 물이 고임'],k:[['바로','물기를 없애고 키친타월로 감싸기'],['냉장','줄기를 아래로 세워 밀폐통에 담기'],['먹을 때','먹기 직전에 씻기']],t:'봉지를 뒤집어 바닥 쪽 잎부터 보세요. 무른 잎은 아래에 있어요.'},
+{id:'cucumber',n:'오이',s:'few',pr:'10개 18,018원',up:30,w:'평소보다 비싸요. 낱개로 필요한 만큼만 사세요.',g:['굵기가 고르고 단단함','겉의 돌기가 살아 있음','꼭지가 마르지 않음'],b:['누런빛이 돎','가운데나 끝이 물렁함'],k:[['바로','겉의 물기를 닦기'],['냉장','하나씩 키친타월로 싸서 채소칸에 세우기'],['자리','찬바람이 바로 닿는 곳은 피하기. 얼면 물러요']],t:'꼭지 쪽을 살짝 눌러보세요. 거기가 단단해야 싱싱해요.'},
+{id:'zucchini',n:'애호박',s:'few',pr:'1개 2,218원',up:27,w:'평소보다 비싸요. 급하지 않으면 다음에 사세요.',g:['연두색이 고르고 윤기가 남','꼭지가 싱싱함','굵기가 고름'],b:['겉에 긁힌 자국과 갈색 점','눌렀을 때 물렁함'],k:[['통째로','키친타월로 싸서 채소칸'],['남은 것','자른 면에 랩을 붙여 냉장하고 먼저 먹기'],['오래','썰어서 냉동하고 찌개에 바로 넣기']],t:'너무 큰 것은 씨가 많아요. 중간 크기가 부드러워요.'},
+{id:'leek',n:'대파',s:'ask',w:'아직 값을 확인하지 못했어요. 고르는 법만 참고하세요.',g:['흰 부분이 길고 단단함','잎이 진한 초록색','뿌리가 마르지 않음'],b:['잎끝이 누렇게 마름','흰 부분이 미끈거림'],k:[['바로','누런 잎을 떼고 물기를 없애기'],['냉장','길이를 맞춰 잘라 키친타월과 함께 밀폐통'],['오래','송송 썰어 냉동하고 언 채로 쓰기']],t:'한 단을 사면 반은 그날 바로 썰어 얼려두세요.'},
+{id:'carrot',n:'당근',s:'ask',w:'아직 값을 확인하지 못했어요. 고르는 법만 참고하세요.',g:['주황색이 진하고 고름','겉이 매끈하고 단단함','머리 부분이 깨끗함'],b:['갈라지거나 검게 변함','휘어질 만큼 시듦'],k:[['흙당근','흙이 묻은 채 신문지에 싸서 채소칸'],['씻은 것','물기를 닦고 키친타월로 싸서 냉장. 먼저 먹기'],['오래','썰어서 살짝 데친 뒤 냉동']],t:'머리 쪽 심이 가는 것이 속까지 부드러워요.'},
+{id:'onion',n:'양파',s:'ask',w:'아직 값을 확인하지 못했어요. 고르는 법만 참고하세요.',g:['껍질이 바싹 말라 있음','단단하고 묵직함','목 부분이 꽉 여물어 있음'],b:['싹이 올라옴','눌렀을 때 무르거나 젖음'],k:[['껍질째','망에 넣어 바람이 통하는 그늘에 두기'],['깐 것','물기를 닦고 하나씩 랩으로 싸서 냉장'],['자리','감자와 따로 두기. 같이 두면 빨리 상해요']],t:'망 양파는 아래쪽까지 돌려 보고 젖은 것이 없는지 보세요.'},
+{id:'potato',n:'감자',s:'ask',w:'아직 값을 확인하지 못했어요. 고르는 법만 참고하세요.',g:['단단하고 묵직함','겉이 매끈하고 주름이 없음','눈이 얕음'],b:['초록빛이 돎','싹이 남'],k:[['자리','빛이 안 드는 서늘한 곳에 종이봉투나 상자째'],['날짜','한 번씩 뒤집어 무른 것 골라내기'],['깎은 것','물에 담가 냉장하고 빨리 쓰기']],x:'초록색으로 변했거나 싹이 많이 난 감자는 독성이 있을 수 있어요. 먹지 말고 버리세요.',t:'상자로 살 때는 바닥에 깔린 것까지 확인하세요.'}
+];
+const T={go,few,ask},$=i=>document.getElementById(i),by=i=>V.find(v=>v.id===i);
+let memo=[],f='all';
+try{memo=(JSON.parse(localStorage.getItem('yachae-memo'))||[]).filter(m=>by(m.id))}catch(e){}
+const save=()=>{try{localStorage.setItem('yachae-memo',JSON.stringify(memo))}catch(e){}$('nmemo').textContent='살 것 메모'+(memo.length?` ${memo.length}`:'')};
+$('heropic').innerHTML=D.cabbage()+D.radish();
+const grid=()=>{$('chips').innerHTML=[['all','전체'],['go',go],['few',few],['ask',ask]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${f===k}">${t}</button>`).join('');
+$('grid').innerHTML=V.filter(v=>f==='all'||v.s===f).map(v=>`<button class="${v.s}" data-v="${v.id}">${D[v.id]()}<b>${v.n}</b><span>${T[v.s]}</span></button>`).join('')};
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원',day=d=>`${+d.slice(4,6)}월 ${+d.slice(6,8)}일`,esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const liveBars=p=>{const a=[['1년 전',p.year],['한 달 전',p.month],['지금',p.now]].filter(x=>x[1]),m=Math.max(...a.map(x=>x[1]));
+return `<div class="bars">${a.map(([t,n])=>`<div><span>${t}</span><i class="${t==='지금'&&p.s==='few'?'n':''}" style="width:${Math.max(34,n/m*100)}%">${won(n)}</i></div>`).join('')}</div><p style="margin-top:8px">${esc(p.kind)} ${esc(p.unit)}, ${day(p.date)} 전국 조사값</p>`};
+const judge=p=>{const c=[['1년 전',p.year],['한 달 전',p.month]].filter(x=>x[1]).map(([t,n])=>[t,Math.round((p.now/n-1)*100)]);
+const age=(Date.now()-new Date(+p.date.slice(0,4),+p.date.slice(4,6)-1,+p.date.slice(6,8)))/864e5;
+if(age>10)return['ask','최근 조사값이 없어요. 마트 가격을 보고 정하세요.'];
+if(c.length<2)return['ask','비교할 예전 값이 모자라요. 마트 가격을 보고 정하세요.'];
+const top=c.reduce((a,b)=>b[1]>a[1]?b:a);
+if(top[1]>20)return['few',`${top[0]}보다 ${top[1]}% 비싸요. 먹을 만큼만 사세요.`];
+if(top[1]<=5){const low=c.reduce((a,b)=>b[1]<a[1]?b:a);return['go',low[1]<=-5?`${low[0]}보다 ${-low[1]}% 싸요.`:'1년 전, 한 달 전과 값이 비슷해요.']}
+return['ask',`${top[0]}보다 ${top[1]}% 비싸요. 마트 가격을 보고 정하세요.`]};
+const live=async()=>{try{const q=await fetch('prices.json',{cache:'no-cache'});if(!q.ok)return;const d=await q.json();let last='';
+for(const v of V){const p=d.items?.[v.id];
+if(!(p&&p.now>0&&/^\d{8}$/.test(p.date))){v.s='ask';v.w='아직 조사값을 받지 못했어요. 고르는 법만 참고하세요.';v.up=0;continue}
+[v.s,v.w]=judge(p);p.s=v.s;v.live=p;if(p.date>last)last=p.date}
+if(!last)return;
+const g=V.filter(v=>v.s==='go').slice(0,2);
+$('ht').textContent=g.length?`오늘은 ${g.map(v=>v.n).join(', ')} 사도 좋아요`:'오늘은 값을 보고 조금만 사세요';
+$('hp').textContent=`${day(last)} 조사 가격으로 골랐어요.`;
+$('heropic').innerHTML=(g.length?g:V.slice(0,2)).map(v=>D[v.id]()).join('');
+$('src').textContent=`가격은 aT 한국농수산식품유통공사의 전국 소매 조사값이고, 하루 한 번 새로 받아요. 마지막 조사일은 ${day(last)}이에요. 마트마다 값이 달라요.`;
+const h=location.hash.slice(1);if(by(h))veg(by(h));else if(h!=='memo')grid()}catch(e){}};
+const veg=v=>{const on=memo.some(m=>m.id===v.id);
+$('vegbody').innerHTML=`<div class="top ${v.s}"><div class="in"><button class="back" data-go="home">← 채소 목록</button><div><h1>${v.n}</h1><p class="v">${T[v.s]}</p><p>${v.w}</p></div>${D[v.id]()}</div></div><div class="in">
+${v.live?liveBars(v.live):v.up?`<div class="bars" role="img" aria-label="평소보다 ${v.up}% 비싸요"><div><span>평소</span><i style="width:${1e4/(100+v.up)}%">100</i></div><div><span>지금</span><i class="n">${100+v.up}</i></div></div><p style="margin-top:8px"><b>${v.pr}</b>, 평년보다 ${v.up}% 비싸요. (12월 14일)</p>`:''}
+<h2>이런 걸 고르세요</h2><div class="vs"><div class="good">${D[v.id]()}<h3>좋은 것</h3><ul>${li(v.g)}</ul></div><div class="bad">${D[v.id](1)}<h3>피할 것</h3><ul>${li(v.b)}</ul></div></div>${v.x?`<p class="warn">${v.x}</p>`:''}
+<h2>이렇게 보관하세요</h2><ul class="keep">${v.k.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
+<div class="say"><b>팀장 한마디</b><p>${v.t}</p><small>예시 문장이에요. 실제 팀장님 말로 바꿀 자리예요.</small></div>
+<button class="add" data-add="${v.id}">${on?'메모에서 빼기':'살 것 메모에 담기'}</button></div>`};
+const list=()=>{$('listbox').innerHTML=memo.length?`<ul class="list">${memo.map(m=>`<li><label><input type="checkbox" id="c-${m.id}" data-c="${m.id}" ${m.done?'checked':''}>${D[m.id]()}<span>${by(m.id).n}</span></label><button data-del="${m.id}" aria-label="${by(m.id).n} 빼기">빼기</button></li>`).join('')}</ul>`:'<p class="empty">아직 담은 채소가 없어요. 채소를 눌러 담아보세요.</p><button class="todo" data-go="home">채소 보러 가기</button>'};
+const show=()=>{const h=location.hash.slice(1),v=by(h),p=v?'veg':h==='memo'?'memo':'home';
+for(const s of['home','veg','memo'])$(s).hidden=s!==p;
+if(v)veg(v);else if(p==='memo')list();else grid();
+for(const[b,c]of[['nhome',p!=='memo'],['nmemo',p==='memo']])c?$(b).setAttribute('aria-current','page'):$(b).removeAttribute('aria-current');
+scrollTo(0,0)};
+const to=h=>{if(location.hash==='#'+h)show();else location.hash=h};
+$('nhome').onclick=()=>to('home');$('nmemo').onclick=()=>to('memo');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.f){f=d.f;grid();document.querySelector(`[data-f=${f}]`).focus()}
+if(d.v)to(d.v);if(d.go)to(d.go);
+if(d.add){const i=memo.findIndex(m=>m.id===d.add);i<0?memo.push({id:d.add,done:false}):memo.splice(i,1);save();b.textContent=i<0?'메모에서 빼기':'살 것 메모에 담기'}
+if(d.del){memo=memo.filter(m=>m.id!==d.del);save();list()}});
+$('listbox').addEventListener('change',e=>{const m=memo.find(m=>m.id===e.target.dataset.c);if(m){m.done=e.target.checked;save()}});
+addEventListener('hashchange',show);save();show();live();
+}
+</script></body></html>
