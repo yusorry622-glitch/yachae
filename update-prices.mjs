@@ -20,13 +20,13 @@ const WANT = {
 const num = v => { const n = Number(String(v ?? '').replace(/,/g, '')); return n > 0 ? n : null; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-async function page(ctgry, no) {
-  const q = `serviceKey=${key}&pageNo=${no}&numOfRows=1000&returnType=JSON&${encodeURIComponent('cond[ctgry_cd::EQ]')}=${ctgry}`;
+async function page(item, no) {
+  const q = `serviceKey=${key}&pageNo=${no}&numOfRows=100&returnType=JSON&${encodeURIComponent('cond[item_cd::EQ]')}=${item}`;
   let why = '';
   for (let i = 0; i < 3; i++) {
     if (i) await wait(Number(process.env.RETRY_MS || 20000));
     try {
-      const r = await fetch(`${BASE}?${q}`, { signal: AbortSignal.timeout(60000) });
+      const r = await fetch(`${BASE}?${q}`, { signal: AbortSignal.timeout(120000) });
       const t = await r.text();
       let j; try { j = JSON.parse(t); } catch { why = `자료가 아닌 답이 왔습니다 (상태 ${r.status})`; continue; }
       j = j.response || j;
@@ -38,17 +38,21 @@ async function page(ctgry, no) {
   }
   stop(why.replaceAll(KEY, '***').replaceAll(key, '***'));
 }
-async function all(ctgry) {
-  let out = [];
+async function all(item) {
+  const t0 = Date.now(); let out = [];
   for (let no = 1; no <= 20; no++) {
-    const { rows, total } = await page(ctgry, no);
+    const { rows, total } = await page(item, no);
     out = out.concat(rows);
     if (!rows.length || out.length >= total) break;
   }
+  console.log(`품목 ${item}: ${out.length}건, ${Math.round((Date.now() - t0) / 1000)}초`);
   return out;
 }
 
-const rows = [...await all('200'), ...await all('100')] // 200 채소류, 100 식량작물(감자)
+// 배추 무 시금치 상추 오이 호박 파 당근 양파 감자
+const got = [];
+for (const c of ['211', '231', '213', '214', '223', '224', '246', '232', '245', '152']) got.push(...await all(c));
+const rows = got
   .filter(r => String(r.se_nm || '').includes('소매') && num(r.exmn_dd_prc));
 if (!rows.length) stop('소매가격이 한 건도 없습니다. 이전 가격을 그대로 둡니다.');
 
