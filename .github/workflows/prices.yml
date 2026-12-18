@@ -1,7 +1,7 @@
 name: 채소 가격 받기
 on:
   schedule:
-    - cron: '23 8 * * *'
+    - cron: '23 8,21 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,7 +14,7 @@ concurrency: prices
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -23,13 +23,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node update-prices.mjs
+      - id: prices
+        continue-on-error: true
+        run: node update-prices.mjs
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - run: |
           mkdir _site
-          cp index.html prices.json _site/
-          git add prices.json
+          cp index.html _site/
+          if [ -f prices.json ]; then cp prices.json _site/; git add prices.json; fi
           if ! git diff --cached --quiet; then
             git config user.name price-bot
             git config user.email price-bot@users.noreply.github.com
@@ -42,3 +44,5 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+      - if: steps.prices.outcome == 'failure'
+        run: echo "가격을 받지 못했습니다"; exit 1
