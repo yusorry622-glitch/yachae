@@ -1,0 +1,105 @@
+{
+ "source": "aT 한국농수산식품유통공사",
+ "items": {
+  "cabbage": {
+   "date": "20261217",
+   "kind": "배추 가을",
+   "grade": "상품",
+   "unit": "1포기",
+   "now": 3163,
+   "week": 3089,
+   "month": 2434,
+   "year": null
+  },
+  "radish": {
+   "date": "20261217",
+   "kind": "무 가을",
+   "grade": "상품",
+   "unit": "1개",
+   "now": 1913,
+   "week": 2120,
+   "month": 1779,
+   "year": 2535
+  },
+  "spinach": {
+   "date": "20261217",
+   "kind": "시금치",
+   "grade": "상품",
+   "unit": "100g",
+   "now": 1145,
+   "week": 1171,
+   "month": 1011,
+   "year": 923
+  },
+  "lettuce": {
+   "date": "20261217",
+   "kind": "상추 적",
+   "grade": "상품",
+   "unit": "100g",
+   "now": 1258,
+   "week": 1161,
+   "month": 1228,
+   "year": 963
+  },
+  "cucumber": {
+   "date": "20261217",
+   "kind": "오이 다다기계통",
+   "grade": "상품",
+   "unit": "10개",
+   "now": 17743,
+   "week": 14224,
+   "month": 11162,
+   "year": 12909
+  },
+  "zucchini": {
+   "date": "20261217",
+   "kind": "호박 애호박",
+   "grade": "상품",
+   "unit": "1개",
+   "now": 2779,
+   "week": 2074,
+   "month": 1849,
+   "year": 1692
+  },
+  "leek": {
+   "date": "20261217",
+   "kind": "파 대파",
+   "grade": "상품",
+   "unit": "1kg",
+   "now": 3370,
+   "week": 3163,
+   "month": 2249,
+   "year": 3783
+  },
+  "carrot": {
+   "date": "20261217",
+   "kind": "당근 무세척(국산)",
+   "grade": "상품",
+   "unit": "1kg",
+   "now": 4513,
+   "week": 4266,
+   "month": 4693,
+   "year": 3139
+  },
+  "onion": {
+   "date": "20261217",
+   "kind": "양파",
+   "grade": "상품",
+   "unit": "1kg",
+   "now": 2564,
+   "week": 2549,
+   "month": 2080,
+   "year": 2246
+  },
+  "potato": {
+   "date": "20261217",
+   "kind": "감자 수미(노지)",
+   "grade": "상품",
+   "unit": "100g",
+   "now": 337,
+   "week": 345,
+   "month": 342,
+   "year": 414
+  }
+ }
+}
