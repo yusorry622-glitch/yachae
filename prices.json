@@ -2,103 +2,103 @@
  "source": "aT 한국농수산식품유통공사",
  "items": {
   "cabbage": {
-   "date": "20261229",
-   "kind": "배추 가을",
+   "date": "20261230",
+   "kind": "배추 월동",
    "grade": "상품",
    "unit": "1포기",
-   "now": 3124,
-   "week": 3144,
-   "month": 2647,
-   "year": null
+   "now": 3105,
+   "week": 3433,
+   "month": null,
+   "year": 4792
   },
   "radish": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "무 월동",
    "grade": "상품",
    "unit": "1개",
-   "now": 1874,
-   "week": 1901,
+   "now": 1891,
+   "week": 1935,
    "month": null,
-   "year": 2167
+   "year": 2223
   },
   "spinach": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "시금치",
    "grade": "상품",
    "unit": "100g",
-   "now": 1173,
-   "week": 1134,
-   "month": 1089,
-   "year": 842
+   "now": 1165,
+   "week": 1130,
+   "month": 1090,
+   "year": 840
   },
   "lettuce": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "상추 적",
    "grade": "상품",
    "unit": "100g",
-   "now": 2080,
-   "week": 1435,
-   "month": 1162,
-   "year": 1047
+   "now": 2132,
+   "week": 1544,
+   "month": 1163,
+   "year": 1093
   },
   "cucumber": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "오이 다다기계통",
    "grade": "상품",
    "unit": "10개",
-   "now": 22620,
-   "week": 19376,
-   "month": 10499,
-   "year": 12682
+   "now": 22248,
+   "week": 20333,
+   "month": 10520,
+   "year": 12823
   },
   "zucchini": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "호박 애호박",
    "grade": "상품",
    "unit": "1개",
-   "now": 3106,
-   "week": 2876,
-   "month": 1661,
-   "year": 1827
+   "now": 3169,
+   "week": 2941,
+   "month": 1667,
+   "year": 1848
   },
   "leek": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "파 대파",
    "grade": "상품",
    "unit": "1kg",
-   "now": 3275,
-   "week": 3378,
-   "month": 2699,
-   "year": 3480
+   "now": 3273,
+   "week": 3375,
+   "month": 2693,
+   "year": 3484
   },
   "carrot": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "당근 무세척(국산)",
    "grade": "상품",
    "unit": "1kg",
-   "now": 4584,
-   "week": 4582,
-   "month": 4585,
-   "year": 2931
+   "now": 4611,
+   "week": 4557,
+   "month": 4582,
+   "year": 2914
   },
   "onion": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "양파",
    "grade": "상품",
    "unit": "1kg",
-   "now": 2376,
-   "week": 2507,
-   "month": 1967,
-   "year": 2019
+   "now": 2354,
+   "week": 2502,
+   "month": 2042,
+   "year": 2033
   },
   "potato": {
-   "date": "20261229",
+   "date": "20261230",
    "kind": "감자 수미(노지)",
    "grade": "상품",
    "unit": "100g",
    "now": 348,
-   "week": 340,
-   "month": 339,
+   "week": 338,
+   "month": 344,
    "year": 389
   }
  }
